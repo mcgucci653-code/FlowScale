@@ -132,3 +132,8 @@ endif()
 if (TARGET FlowScale)
     install(TARGETS FlowScale RUNTIME DESTINATION .)
 endif()
+
+# Prevent duplicate Windows manifest
+if(MSVC)
+    target_link_options(FlowScale PRIVATE "/MANIFEST:NO")
+endif()
